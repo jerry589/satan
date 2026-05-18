@@ -1,0 +1,545 @@
+/* SATAN2 通用样式文件 */
+
+/* ========== 主题变量 ========== */
+:root {
+  --header-bg: #ffffff;
+  --main-bg: #f0f2f5;
+  --text-primary: #333333;
+  --text-secondary: #606266;
+  --border-color: #e6e6e6;
+  --hover-bg: #f5f5f5;
+  --accent: #1890ff;
+  /* 新增：卡片与开关的通用变量（亮色） */
+  --card-bg: #ffffff;
+  --card-header-bg: #fafafa;
+  --card-border: #e4e7ed;
+  --switch-track: #f0f1f5;
+  --switch-thumb: #ffffff;
+  /* 新增：表格主题变量（亮色） */
+  --table-header-bg: #f5f7fa;
+  --table-row-hover-bg: #f8f9fa;
+}
+
+html {
+  height: 100%;
+  overflow-y: scroll;
+  background: var(--main-bg);
+}
+
+body {
+  min-height: 100%;
+  background: var(--main-bg);
+}
+
+[data-theme='dark'] {
+  /* 采用 GitHub Dark Dimmed 风格的成熟暗色配色 */
+  --header-bg: #2d333b;
+  --main-bg: #22272e;
+  /* 应用户需求：暗色模式下字体统一为白色 */
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --border-color: #373e47;
+  --hover-bg: #2d333b;
+  --accent: #539bf5;
+  /* 卡片与开关的通用变量（暗色） */
+  --card-bg: #22272e;
+  --card-header-bg: #2d333b;
+  --card-border: #373e47;
+  --switch-track: #2d333b;
+  --switch-thumb: #1c2128;
+  /* 表格主题变量（暗色） */
+  --table-header-bg: #2d333b;
+  --table-row-hover-bg: #2d333b;
+
+  /* 同步 Element Plus 文本颜色变量为白色，避免组件默认灰字 */
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #ffffff;
+  --el-text-color-secondary: #ffffff;
+  --el-text-color-disabled: rgba(255, 255, 255, 0.5);
+  --el-text-color-placeholder: rgba(255, 255, 255, 0.6);
+  --el-border-color: var(--card-border);
+  --el-bg-color: var(--card-bg);
+}
+
+/* Element Plus 组件在暗色模式下的基础适配 */
+[data-theme='dark'] .el-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .el-dropdown-menu {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+/* 暗色下卡片头部背景统一为柔和色 */
+[data-theme='dark'] .el-card__header {
+  background: var(--card-header-bg);
+}
+
+[data-theme='dark'] .el-breadcrumb,
+[data-theme='dark'] .el-tag {
+  color: var(--text-primary);
+}
+
+/* 暗色下全局正文默认采用主文本色（白色） */
+[data-theme='dark'] body,
+[data-theme='dark'] .page-content {
+  color: var(--text-primary);
+}
+
+/* 暗色适配：Element Plus 描述列表（避免白色填充） */
+[data-theme='dark'] .el-descriptions {
+  --el-fill-color-blank: var(--card-bg);
+  --el-fill-color-light: var(--card-header-bg);
+}
+[data-theme='dark'] .el-descriptions.is-bordered .el-descriptions__cell {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+}
+[data-theme='dark'] .el-descriptions.is-bordered .el-descriptions__label {
+  background-color: var(--card-header-bg);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+[data-theme='dark'] .el-descriptions.is-bordered .el-descriptions__content {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+
+/* 非边框模式的描述列表文字也统一提高对比度 */
+[data-theme='dark'] .el-descriptions__label {
+  color: var(--text-primary);
+}
+[data-theme='dark'] .el-descriptions__content {
+  color: var(--text-primary);
+}
+
+/* 暗色下的Tag深色效果弱化，避免过亮 */
+[data-theme='dark'] .el-tag--dark {
+  background-color: #252b37;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 主题开关的极简风格与顺滑过渡 */
+.theme-toggle :deep(.el-switch) {
+  --el-switch-on-color: var(--accent);
+  --el-switch-off-color: var(--switch-track);
+}
+.theme-toggle :deep(.el-switch__core) {
+  border-color: var(--card-border);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.theme-toggle :deep(.el-switch__action) {
+  background-color: var(--switch-thumb);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* ========== 页面布局 ========== */
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========== 卡片样式 ========== */
+.common-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e4e7ed;
+  overflow: hidden;
+}
+
+.common-card .el-card__body {
+  padding: 24px;
+}
+
+.common-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+/* ========== 卡片头部 ========== */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.card-header span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ========== 按钮样式 ========== */
+.common-button {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.common-button:hover {
+  transform: translateY(-1px);
+}
+
+.common-button.el-button--primary:hover {
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+}
+
+.common-button.el-button--success:hover {
+  box-shadow: 0 4px 12px rgba(103, 194, 58, 0.3);
+}
+
+.common-button.el-button--warning:hover {
+  box-shadow: 0 4px 12px rgba(230, 162, 60, 0.3);
+}
+
+.common-button.el-button--danger:hover {
+  box-shadow: 0 4px 12px rgba(245, 108, 108, 0.3);
+}
+
+/* ========== 表格样式 ========== */
+.common-table {
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.common-table .el-table__header th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-right: 1px solid #ebeef5;
+  padding: 12px 8px;
+}
+
+.common-table .el-table__body td {
+  border-right: 1px solid #ebeef5;
+  padding: 12px 8px;
+}
+
+.common-table .el-table__row:hover {
+  background-color: #f5f7fa;
+}
+
+/* ========== 表单样式 ========== */
+.common-form .el-form-item {
+  margin-bottom: 20px;
+}
+
+.common-form .el-form-item__label {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.common-form .el-input__wrapper {
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.common-form .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--card-border);
+}
+
+.common-form .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px rgba(83, 155, 245, 0.35);
+}
+
+/* 暗色模式下输入控件统一适配 */
+[data-theme='dark'] .el-input__wrapper,
+[data-theme='dark'] .el-textarea__inner,
+[data-theme='dark'] .el-select .el-input__wrapper {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+}
+[data-theme='dark'] .el-input__inner,
+[data-theme='dark'] .el-input__inner::placeholder,
+[data-theme='dark'] .el-textarea__inner::placeholder {
+  color: var(--el-text-color-placeholder);
+}
+[data-theme='dark'] .el-input__wrapper.is-focus,
+[data-theme='dark'] .el-textarea__inner:focus,
+[data-theme='dark'] .el-select .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px rgba(83, 155, 245, 0.35);
+  border-color: var(--accent);
+}
+[data-theme='dark'] .el-select-dropdown {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+}
+[data-theme='dark'] .el-select-dropdown__item {
+  color: var(--text-primary);
+}
+[data-theme='dark'] .el-select-dropdown__item.hover,
+[data-theme='dark'] .el-select-dropdown__item.selected {
+  background-color: var(--hover-bg);
+}
+
+/* ========== 暗色模式下标签（el-tag）可读性增强 ========== */
+[data-theme='dark'] .el-tag,
+[data-theme='dark'] .el-tag--info,
+[data-theme='dark'] .el-tag--success,
+[data-theme='dark'] .el-tag--warning,
+[data-theme='dark'] .el-tag--danger {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary) !important;
+  border-color: var(--card-border);
+}
+[data-theme='dark'] .el-tag.is-hit {
+  border-color: var(--accent);
+}
+[data-theme='dark'] .el-tag .el-tag__close {
+  color: var(--text-primary) !important;
+}
+
+/* ========== 标签样式 ========== */
+.common-tag {
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* ========== 进度条样式 ========== */
+.common-progress .el-progress-bar__outer {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.common-progress .el-progress-bar__inner {
+  transition: width 0.3s ease;
+}
+
+/* ========== 分页样式 ========== */
+.common-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.common-pagination .el-pagination .el-pager li {
+  min-width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 4px;
+  margin: 0 2px;
+}
+
+/* ========== 动画效果 ========== */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== 加载状态 ========== */
+.loading-state {
+  opacity: 0.6;
+  pointer-events: none;
+  position: relative;
+}
+
+.loading-state::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 999;
+}
+
+/* ========== 错误状态 ========== */
+.error-state {
+  border-color: #f56c6c !important;
+  color: #f56c6c;
+}
+
+.error-message {
+  color: #f56c6c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ========== 成功状态 ========== */
+.success-state {
+  border-color: #67c23a !important;
+  color: #67c23a;
+}
+
+.success-message {
+  color: #67c23a;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+  
+  .common-card .el-card__body {
+    padding: 20px;
+  }
+  
+  .card-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+  }
+  
+  .common-button {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+  
+  .common-table .el-table__header th,
+  .common-table .el-table__body td {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: 12px;
+  }
+  
+  .common-card .el-card__body {
+    padding: 16px;
+  }
+  
+  .card-header {
+    font-size: 13px;
+  }
+  
+  .common-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  
+  .common-form .el-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .common-pagination .el-pagination .el-pager li {
+    min-width: 28px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 12px;
+  }
+}
+
+/* ========== 滚动条样式 ========== */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* ========== 工具类 ========== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-column { display: flex; flex-direction: column; }
+
+.mt-xs { margin-top: 4px; }
+.mt-sm { margin-top: 8px; }
+.mt-md { margin-top: 16px; }
+.mt-lg { margin-top: 24px; }
+.mt-xl { margin-top: 32px; }
+
+.mb-xs { margin-bottom: 4px; }
+.mb-sm { margin-bottom: 8px; }
+.mb-md { margin-bottom: 16px; }
+.mb-lg { margin-bottom: 24px; }
+.mb-xl { margin-bottom: 32px; }
+
+.p-xs { padding: 4px; }
+.p-sm { padding: 8px; }
+.p-md { padding: 16px; }
+.p-lg { padding: 24px; }
+.p-xl { padding: 32px; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+
+.rounded { border-radius: 4px; }
+.rounded-md { border-radius: 8px; }
+.rounded-lg { border-radius: 12px; }
+
+.shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.shadow-md { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+.shadow-lg { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.el-table .el-table__header .el-table__cell {
+  background-color: var(--table-header-bg);
+}
+
+.el-table .el-table__body .el-table__row:hover > .el-table__cell {
+  background-color: var(--table-row-hover-bg);
+}
+[data-theme='dark'] .el-descriptions__label,
+[data-theme='dark'] .el-descriptions__content {
+  color: var(--text-primary) !important;
+}

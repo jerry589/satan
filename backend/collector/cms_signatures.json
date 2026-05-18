@@ -1,0 +1,524 @@
+{
+  "WordPress": {
+    "name": "WordPress",
+    "category": "CMS",
+    "paths": [
+      "/wp-content/",
+      "/wp-includes/",
+      "/wp-admin/",
+      "/wp-login.php",
+      "/xmlrpc.php",
+      "/wp-config.php"
+    ],
+    "headers": {
+      "x-pingback": "xmlrpc.php"
+    },
+    "meta_tags": [
+      "generator.*wordpress",
+      "wp-content"
+    ],
+    "content_patterns": [
+      "wp-content",
+      "wp-includes",
+      "/wp-json/",
+      "wordpress"
+    ],
+    "version_detection": {
+      "paths": [
+        "/wp-includes/version.php",
+        "/readme.html",
+        "/wp-admin/css/common.css",
+        "/wp-includes/js/jquery/jquery.js"
+      ],
+      "meta_generator": "generator.*wordpress\\s+([\\d\\.]+)",
+      "readme_pattern": "Version\\s+([\\d\\.]+)",
+      "css_pattern": "Version\\s+([\\d\\.]+)",
+      "js_pattern": "jquery\\s+([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 30,
+      "header": 25,
+      "meta": 20,
+      "content": 15,
+      "version": 10
+    }
+  },
+  "Drupal": {
+    "name": "Drupal",
+    "category": "CMS",
+    "paths": [
+      "/sites/",
+      "/modules/",
+      "/themes/",
+      "/core/",
+      "/misc/",
+      "/includes/",
+      "/CHANGELOG.txt",
+      "/COPYRIGHT.txt",
+      "/INSTALL.txt"
+    ],
+    "headers": {
+      "x-drupal-cache": "",
+      "x-generator": "drupal"
+    },
+    "meta_tags": [
+      "generator.*drupal"
+    ],
+    "content_patterns": [
+      "drupal",
+      "sites/default",
+      "/core/",
+      "drupal.js"
+    ],
+    "version_detection": {
+      "paths": [
+        "/CHANGELOG.txt",
+        "/core/lib/Drupal.php",
+        "/includes/bootstrap.inc"
+      ],
+      "meta_generator": "generator.*drupal\\s+([\\d\\.]+)",
+      "changelog_pattern": "Drupal\\s+([\\d\\.]+)",
+      "php_pattern": "VERSION\\s*=\\s*['\"]([\\d\\.]+)['\"]"
+    },
+    "confidence_weights": {
+      "path": 35,
+      "header": 25,
+      "meta": 20,
+      "content": 15,
+      "version": 5
+    }
+  },
+  "Joomla": {
+    "name": "Joomla",
+    "category": "CMS",
+    "paths": [
+      "/administrator/",
+      "/components/",
+      "/modules/",
+      "/plugins/",
+      "/templates/",
+      "/media/",
+      "/libraries/",
+      "/cache/",
+      "/language/"
+    ],
+    "headers": {
+      "x-content-encoded-by": "joomla"
+    },
+    "meta_tags": [
+      "generator.*joomla"
+    ],
+    "content_patterns": [
+      "joomla",
+      "/administrator/",
+      "com_content",
+      "joomla.js"
+    ],
+    "version_detection": {
+      "paths": [
+        "/administrator/manifests/files/joomla.xml",
+        "/libraries/joomla/version.php",
+        "/language/en-GB/en-GB.xml"
+      ],
+      "meta_generator": "generator.*joomla!?\\s+([\\d\\.]+)",
+      "xml_pattern": "<version>([\\d\\.]+)</version>",
+      "php_pattern": "RELEASE\\s*=\\s*['\"]([\\d\\.]+)['\"]"
+    },
+    "confidence_weights": {
+      "path": 30,
+      "header": 25,
+      "meta": 25,
+      "content": 15,
+      "version": 5
+    }
+  },
+  "Magento": {
+    "name": "Magento",
+    "category": "E-commerce",
+    "paths": [
+      "/app/",
+      "/skin/",
+      "/js/mage/",
+      "/media/",
+      "/var/",
+      "/downloader/",
+      "/errors/",
+      "/mage"
+    ],
+    "headers": {
+      "x-magento-tags": ""
+    },
+    "meta_tags": [
+      "generator.*magento"
+    ],
+    "content_patterns": [
+      "magento",
+      "mage/cookies",
+      "varien",
+      "prototype.js"
+    ],
+    "version_detection": {
+      "paths": [
+        "/app/Mage.php",
+        "/RELEASE_NOTES.txt",
+        "/js/mage/cookies.js"
+      ],
+      "meta_generator": "generator.*magento\\s+([\\d\\.]+)",
+      "php_pattern": "getVersionInfo.*?'major'\\s*=>\\s*(\\d+).*?'minor'\\s*=>\\s*(\\d+)",
+      "release_pattern": "==== ([\\d\\.]+) ===="
+    },
+    "confidence_weights": {
+      "path": 35,
+      "header": 30,
+      "meta": 20,
+      "content": 10,
+      "version": 5
+    }
+  },
+  "Shopify": {
+    "name": "Shopify",
+    "category": "E-commerce",
+    "paths": [
+      "/cdn/",
+      "/assets/",
+      "/cart",
+      "/checkout",
+      "/account"
+    ],
+    "headers": {
+      "x-shopify-stage": "",
+      "x-shopid": "",
+      "server": "cloudflare"
+    },
+    "meta_tags": [
+      "generator.*shopify"
+    ],
+    "content_patterns": [
+      "shopify",
+      "cdn.shopify.com",
+      "shopify_pay",
+      "liquid"
+    ],
+    "version_detection": {
+      "paths": [
+        "/cdn/shop/",
+        "/assets/shopify_common.js"
+      ],
+      "meta_generator": "generator.*shopify",
+      "js_pattern": "Shopify\\s*=\\s*\\{.*?version.*?['\"]([\\d\\.]+)['\"]"
+    },
+    "confidence_weights": {
+      "path": 25,
+      "header": 35,
+      "meta": 25,
+      "content": 10,
+      "version": 5
+    }
+  },
+  "PrestaShop": {
+    "name": "PrestaShop",
+    "category": "E-commerce",
+    "paths": [
+      "/modules/",
+      "/themes/",
+      "/cache/",
+      "/config/",
+      "/controllers/",
+      "/js/jquery/",
+      "/img/",
+      "/css/"
+    ],
+    "headers": {
+      "x-prestashop-version": ""
+    },
+    "meta_tags": [
+      "generator.*prestashop"
+    ],
+    "content_patterns": [
+      "prestashop",
+      "prestashop.js",
+      "ps_version"
+    ],
+    "version_detection": {
+      "paths": [
+        "/config/settings.inc.php",
+        "/js/tools.js"
+      ],
+      "meta_generator": "generator.*prestashop\\s+([\\d\\.]+)",
+      "php_pattern": "_PS_VERSION_.*?['\"]([\\d\\.]+)['\"]",
+      "js_pattern": "prestashop.*?version.*?['\"]([\\d\\.]+)['\"]"
+    },
+    "confidence_weights": {
+      "path": 30,
+      "header": 30,
+      "meta": 25,
+      "content": 10,
+      "version": 5
+    }
+  },
+  "TYPO3": {
+    "name": "TYPO3",
+    "category": "CMS",
+    "paths": [
+      "/typo3/",
+      "/typo3conf/",
+      "/fileadmin/",
+      "/uploads/",
+      "/t3lib/"
+    ],
+    "headers": {
+      "x-typo3-parsetime": ""
+    },
+    "meta_tags": [
+      "generator.*typo3"
+    ],
+    "content_patterns": [
+      "typo3",
+      "typo3conf",
+      "t3lib"
+    ],
+    "version_detection": {
+      "paths": [
+        "/typo3/sysext/core/Classes/Core/SystemEnvironmentBuilder.php",
+        "/ChangeLog"
+      ],
+      "meta_generator": "generator.*typo3\\s+([\\d\\.]+)",
+      "php_pattern": "TYPO3_version.*?['\"]([\\d\\.]+)['\"]",
+      "changelog_pattern": "Release of TYPO3\\s+([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 35,
+      "header": 30,
+      "meta": 20,
+      "content": 10,
+      "version": 5
+    }
+  },
+  "DedeCMS": {
+    "name": "DedeCMS",
+    "category": "CMS",
+    "description": "织梦内容管理系统 - 国产开源CMS",
+    "paths": [
+      "/dede/",
+      "/include/",
+      "/member/",
+      "/plus/",
+      "/data/",
+      "/templets/",
+      "/uploads/",
+      "/plus/list.php",
+      "/plus/view.php",
+      "/plus/search.php",
+      "/member/index.php",
+      "/dede/login.php",
+      "/dede/index.php",
+      "/include/common.inc.php",
+      "/include/dedetemplate.class.php"
+    ],
+    "headers": {
+      "Set-Cookie": "DedeUserID|DedeLoginTime|DedeUserID__ckMd5"
+    },
+    "meta_tags": [
+      "generator.*dedecms",
+      "generator.*织梦",
+      "keywords.*dedecms",
+      "description.*dedecms",
+      "author.*dedecms"
+    ],
+    "content_patterns": [
+      "dedecms",
+      "织梦",
+      "DedeCMS",
+      "power\\s*by\\s*dedecms",
+      "powered\\s*by\\s*dedecms",
+      "技术支持.*织梦",
+      "/plus/",
+      "/dede/",
+      "/member/",
+      "/templets/",
+      "dedetemplate",
+      "dede_",
+      "cfg_version",
+      "cfg_basehost",
+      "DedeInclude",
+      "DedeTemplate",
+      "织梦科技",
+      "DedeBIZ",
+      "织梦猫"
+    ],
+    "url_patterns": [
+      "\\?aid=\\d+",
+      "\\?id=\\d+",
+      "list\\.php\\?tid=",
+      "view\\.php\\?aid=",
+      "plus/.*\\.php",
+      "member/.*\\.php"
+    ],
+    "form_patterns": [
+      "action.*plus/search\\.php",
+      "action.*member/",
+      "action.*plus/"
+    ],
+    "script_patterns": [
+      "/include/.*\\.js",
+      "/templets/.*\\.js",
+      "dedeajax",
+      "dede.*\\.js"
+    ],
+    "css_patterns": [
+      "/templets/.*\\.css",
+      "/include/.*\\.css",
+      "dede.*\\.css"
+    ],
+    "version_detection": {
+      "paths": [
+        "/include/version.php",
+        "/data/admin/ver.txt",
+        "/include/common.inc.php",
+        "/dede/config.php"
+      ],
+      "meta_generator": "generator.*dedecms\\s+v?([\\d\\.]+)",
+      "content_patterns": [
+        "\\$cfg_version\\s*=\\s*['\"]([\\d\\.]+)['\"]",
+        "DedeCMS\\s+V([\\d\\.]+)",
+        "织梦.*?([\\d\\.]+)",
+        "版本.*?([\\d\\.]+)"
+      ],
+      "php_pattern": "\\$cfg_version.*?['\"]([\\d\\.]+)['\"]",
+      "txt_pattern": "([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 25,
+      "header": 15,
+      "meta": 20,
+      "content": 20,
+      "url_pattern": 10,
+      "form": 5,
+      "script": 3,
+      "css": 2,
+      "version": 10
+    },
+    "error_pages": [
+      "/plus/404.php",
+      "/templets/default/404.htm"
+    ],
+    "admin_paths": [
+      "/dede/",
+      "/dede/login.php",
+      "/dede/index.php"
+    ]
+  },
+  "Discuz": {
+    "name": "Discuz",
+    "category": "Forum",
+    "paths": [
+      "/static/",
+      "/source/",
+      "/data/",
+      "/uc_client/",
+      "/uc_server/",
+      "/admin.php",
+      "/forum.php"
+    ],
+    "headers": {},
+    "meta_tags": [
+      "generator.*discuz"
+    ],
+    "content_patterns": [
+      "discuz",
+      "康盛",
+      "comsenz",
+      "powered by discuz"
+    ],
+    "version_detection": {
+      "paths": [
+        "/source/class/class_core.php",
+        "/readme.txt"
+      ],
+      "meta_generator": "generator.*discuz!?\\s+([\\d\\.]+)",
+      "php_pattern": "DISCUZ_VERSION.*?['\"]([\\d\\.]+)['\"]",
+      "readme_pattern": "Discuz!\\s+([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 30,
+      "header": 0,
+      "meta": 25,
+      "content": 30,
+      "version": 15
+    }
+  },
+  "phpBB": {
+    "name": "phpBB",
+    "category": "Forum",
+    "paths": [
+      "/styles/",
+      "/language/",
+      "/cache/",
+      "/files/",
+      "/store/",
+      "/adm/",
+      "/includes/"
+    ],
+    "headers": {},
+    "meta_tags": [
+      "generator.*phpbb"
+    ],
+    "content_patterns": [
+      "phpbb",
+      "powered by phpbb"
+    ],
+    "version_detection": {
+      "paths": [
+        "/includes/constants.php",
+        "/docs/CHANGELOG.html"
+      ],
+      "meta_generator": "generator.*phpbb\\s+([\\d\\.]+)",
+      "php_pattern": "PHPBB_VERSION.*?['\"]([\\d\\.]+)['\"]",
+      "changelog_pattern": "Changes since\\s+([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 30,
+      "header": 0,
+      "meta": 25,
+      "content": 30,
+      "version": 15
+    }
+  },
+  "74cms": {
+    "name": "74cms",
+    "category": "Recruitment",
+    "paths": [
+      "/static/",
+      "/install/",
+      "/admin/",
+      "/member/",
+      "/company/"
+    ],
+    "headers": {},
+    "meta_tags": [
+      "generator.*74cms",
+      "generator.*骑士CMS"
+    ],
+    "content_patterns": [
+      "74cms",
+      "骑士CMS",
+      "qscms",
+      "骑士人才"
+    ],
+    "version_detection": {
+      "paths": [
+        "/static/image/common/logo.gif",
+        "/install/",
+        "/admin/"
+      ],
+      "meta_generator": "generator.*74cms\\s*([\\d\\.]+)"
+    },
+    "confidence_weights": {
+      "path": 25,
+      "header": 10,
+      "meta": 25,
+      "content": 30,
+      "version": 10
+    }
+  }
+}

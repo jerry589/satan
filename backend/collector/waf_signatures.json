@@ -1,0 +1,43 @@
+{
+  "ThreatX": {
+    "headers": ["x-threatx"],
+    "content": ["threatx"],
+    "status_codes": [403]
+  },
+  "AppTrana": {
+    "headers": ["x-apptrana"],
+    "content": ["apptrana", "indusface"],
+    "status_codes": [403]
+  },
+  "Check Point CloudGuard WAF": {
+    "headers": ["x-cloudguard"],
+    "content": ["cloudguard", "open-appsec"],
+    "status_codes": [403]
+  },
+  "Signal Sciences": {
+    "headers": ["x-sigsci"],
+    "cookies": ["sigsci"],
+    "content": ["signal sciences", "fastly"],
+    "status_codes": [403]
+  },
+  "SiteLock TrueShield": {
+    "headers": ["x-sitelock"],
+    "content": ["sitelock", "trueshield"],
+    "status_codes": [403]
+  },
+  "Prophaze": {
+    "headers": ["x-prophaze"],
+    "content": ["prophaze"],
+    "status_codes": [403]
+  },
+  "Alert Logic WAF": {
+    "headers": ["x-alert-logic"],
+    "content": ["alert logic"],
+    "status_codes": [403]
+  },
+  "Sophos": {
+    "headers": ["x-sophos"],
+    "content": ["sophos"],
+    "status_codes": [403]
+  }
+}
