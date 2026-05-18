@@ -21,7 +21,6 @@ frontend/.vite/
 
 # Database and backups
 database/*.sqlite3
-database/*.sql
 
 # IDE / local metadata
 .trae/
